@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --secondary-pink: #ff758f;
+            --bg-color: #fff5f7; 
+            --accent-purple: #9c27b0;
+            --deep-purple: #6a1b9a;
+            --soft-pink: #ffeef2;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffeef2 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- Floating Elements Styling --- */
+        .floating-element {
+            position: absolute;
+            bottom: -100px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.12);
+            max-width: 450px; 
+            width: 85%;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--primary-pink);  
+            font-size: 1.8rem;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 300px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .gif-container img {
+            max-width: 280px; 
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.9s ease;
+            white-space: nowrap;
+        }
+
+        #yes-btn {
+            background: linear-gradient(45deg, var(--primary-pink), var(--secondary-pink));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            z-index: 10;
+        }
+
+        #no-btn {
+            background-color: #b0bec5;
+            color: white;
+            z-index: 5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #result-section {
+            animation: scaleUp 0.5s ease-out;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="question-section">
+            <div class="gif-container">
+                <img src="F1.gif" alt="Asking Bear">
+            </div>
+            <h1>ပြန်ချစ်ပါလားဟင်?🥺</h1>
+            <div class="buttons">
+                <button id="yes-btn">Yes</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <div id="result-section" class="hidden">
+            <div class="gif-container">
+                <img src="cat.gif" alt="Happy Bear">
+            </div>
+            <h1>သိသားဘဲ!</h1>
+            <p style="font-size: 1.1rem; color: #555; margin-top: 10px;">🙌🏻ပြန်ချစ်တာမဆန်းပါဘူးစောက်ချောကြီးကို🙌🏻 <br> 💝စတာ" အများကြီးချစ်ကြမယ်နော်💝</p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionSection = document.getElementById('question-section');
+        const resultSection = document.getElementById('result-section');
+
+        // နှလုံးသားလေးတွေ လွင့်ပျံစေမည့် function
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.innerHTML = '💖'; 
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = Math.random() * 3 + 4 + 's';
+            element.style.fontSize = Math.random() * 15 + 10 + 'px';
+            
+            document.body.appendChild(element);
+
+            setTimeout(() => {
+                element.remove();
+            }, 6000);
+        }
+
+        // စာမျက်နှာစဖွင့်တာနဲ့ နှလုံးသားလေးတွေ စလွင့်မယ်
+        setInterval(createFloatingElement, 400);
+
+        yesBtn.addEventListener('click', () => {
+            questionSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+        });
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+    </script>
+
+</body>
+</html>
